@@ -1,0 +1,2 @@
+# local_muliti_agent_debate
+AIエージェントについて理解を深めるためのサンプルプログラム
