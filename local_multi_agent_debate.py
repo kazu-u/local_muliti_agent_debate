@@ -26,7 +26,7 @@ API_KEY = os.environ.get("LMSTUDIO_API_KEY", "") # LMStudioのAPIキー（必要
 MODEL = os.environ.get("LMSTUDIO_MODEL", "lmstudio")  # LMStudio側でモデルを選択
 
 TEMPERATURE = 0.5  # モデルの出力の多様性を制御するパラメータ
-MAX_TURNS = 6  # 議論の最大ターン数
+MAX_TURNS = 3  # 議論の最大ターン数
 MAX_TOKENS = 1024 # モデルの出力の最大トークン数
 TIMEOUT = 600  # APIリクエストのタイムアウト時間（秒）
 
@@ -183,8 +183,6 @@ def run_debate(task: str, max_turns: int = MAX_TURNS):
         time.sleep(1)  # APIへのリクエスト間隔を少し空ける
 
         turn += 1
-        if turn == max_turns -1:
-            break
 
     # 最終ターンで、先生が結論をまとめる
     final_context = "\n".join(
