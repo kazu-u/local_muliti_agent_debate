@@ -139,14 +139,14 @@ def run_debate(task: str, max_turns: int = MAX_TURNS):
         print("先生の応答が空でした。")
 
     order = ["宗太", "みずほ", "健太"]
-    turn = 1
+    turn = 0
 
     while turn <= max_turns -1 :
         for name in order:
             # 各エージェントのメッセージ履歴を元に、次の発言を生成
             # いったんトークン数は考慮せず、全履歴を送る形にしていますが、必要に応じて、履歴の一部を切り取るなどの工夫が必要になるかもしれません。
             student_message = f"これまでの議論:\n" + "\n".join(
-                f"{item['name']}: {item['content']}" for item in public_timeline[-4:]  # 先生もまとめを含めて、直近の発言をまとめて送る
+                f"{item['name']}: {item['content']}" for item in public_timeline[-3:]  # 直近の発言をまとめて送る
             ) + f"\n {name}さん、あなたの意見を述べてください。新規の論点や具体例があれば積極的に取り入れてください。"
             agents[name].append({"role": "user", "content": student_message})
             response = chat_completion(agents[name])
@@ -163,7 +163,7 @@ def run_debate(task: str, max_turns: int = MAX_TURNS):
         
         # 先生が中間整理を実施
         context_snippets = "\n".join(
-            f"{item['name']}: {item['content']}" for item in public_timeline[-4:]  # 直近の発言をまとめて送る
+            f"{item['name']}: {item['content']}" for item in public_timeline[-3:]  # 直近の発言をまとめて送る
         )
         teacher_message = f"""これまでの議論:\n{context_snippets} 
           先生として、現時点での意見を要約してください。
@@ -186,7 +186,7 @@ def run_debate(task: str, max_turns: int = MAX_TURNS):
 
     # 最終ターンで、先生が結論をまとめる
     final_context = "\n".join(
-        f"{item['name']}: {item['content']}" for item in public_timeline[-12:]  # 直近の発言をまとめて送る
+        f"{item['name']}: {item['content']}" for item in public_timeline[-3:]  # 直近の発言をまとめて送る
     )
     final_message = f"""これまでの議論:\n{final_context} 
     最終タスク:
